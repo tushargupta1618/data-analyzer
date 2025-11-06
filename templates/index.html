@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Analyzer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>📊 Automated Data Analyzer</h1>
+            <p>Upload your CSV or Excel file for instant insights</p>
+        </header>
+
+        <!-- Upload Section -->
+        <div class="upload-section" id="uploadSection">
+            <div class="upload-box">
+                <svg class="upload-icon" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                    <polyline points="17 8 12 3 7 8"/>
+                    <line x1="12" y1="3" x2="12" y2="15"/>
+                </svg>
+                <h2>Upload Your Data File</h2>
+                <p>Supports CSV, XLSX, XLS files (Max 16MB)</p>
+                <input type="file" id="fileInput" accept=".csv,.xlsx,.xls" hidden>
+                <button class="upload-btn" onclick="document.getElementById('fileInput').click()">
+                    Choose File
+                </button>
+                <p id="fileName" class="file-name"></p>
+                <button class="analyze-btn" id="analyzeBtn" style="display: none;">
+                    Analyze Data
+                </button>
+            </div>
+        </div>
+
+        <!-- Loading -->
+        <div class="loading" id="loading" style="display: none;">
+            <div class="spinner"></div>
+            <p>Analyzing your data...</p>
+        </div>
+
+        <!-- Results Section -->
+        <div class="results-section" id="resultsSection" style="display: none;">
+            
+            <!-- AI Insights -->
+            <div class="card insights-card">
+                <h2>🤖 AI-Generated Insights</h2>
+                <div id="aiInsights" class="insights-content"></div>
+            </div>
+
+            <!-- Basic Info -->
+            <div class="card">
+                <h2>📋 Dataset Overview</h2>
+                <div id="basicInfo" class="info-grid"></div>
+            </div>
+
+            <!-- Missing Values -->
+            <div class="card" id="missingValuesCard" style="display: none;">
+                <h2>⚠️ Missing Values</h2>
+                <div id="missingValues" class="missing-values"></div>
+            </div>
+
+            <!-- Numeric Summary -->
+            <div class="card" id="numericSummaryCard" style="display: none;">
+                <h2>🔢 Numeric Columns Summary</h2>
+                <div id="numericSummary" class="summary-tables"></div>
+            </div>
+
+            <!-- Categorical Summary -->
+            <div class="card" id="categoricalSummaryCard" style="display: none;">
+                <h2>📝 Categorical Columns Summary</h2>
+                <div id="categoricalSummary" class="summary-tables"></div>
+            </div>
+
+            <!-- Charts -->
+            <div class="card">
+                <h2>📈 Data Visualizations</h2>
+                <div id="charts" class="charts-grid"></div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="actions">
+                <button class="btn-secondary" onclick="location.reload()">
+                    Upload New File
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
